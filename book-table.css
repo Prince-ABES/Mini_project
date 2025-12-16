@@ -1,0 +1,125 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  background: url("All_Photos/canteen-bg.jpg") center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* BLUR OVERLAY */
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(6px);
+}
+
+/* CARD */
+.booking-card {
+  position: relative;
+  background: #ffffff;
+  width: 380px;
+  padding: 30px 28px;
+  border-radius: 15px;
+  z-index: 10;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.booking-card h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #ff7043;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #666;
+}
+
+/* FORM */
+.booking-card label {
+  font-size: 0.85rem;
+  margin-top: 12px;
+  display: block;
+  color: #444;
+}
+
+.booking-card input,
+.booking-card select {
+  width: 100%;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+.booking-card input:focus,
+.booking-card select:focus {
+  border-color: #ff7043;
+}
+
+/* BUTTON */
+.booking-card button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #ff7043, #ff5722);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.booking-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+}
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #666;
+  text-decoration: none;
+}
+
+.close-btn:hover {
+  color: #ff7043;
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .booking-card {
+    width: 90%;
+  }
+}

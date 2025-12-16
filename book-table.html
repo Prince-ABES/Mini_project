@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book Table | ABESEC Canteen</title>
+
+  <link rel="stylesheet" href="book-table.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-overlay"></div>
+
+<!-- BOOK TABLE CARD -->
+<div class="booking-card">
+
+  <!-- CLOSE BUTTON (GOES TO HOME PAGE) -->
+  <a href="index.html" class="close-btn">&times;</a>
+
+  <h2>Book Your Table</h2>
+
+  <form>
+    <label>Name</label>
+    <input type="text" placeholder="Full Name" required>
+
+    <label>Email</label>
+    <input type="email" placeholder="E-mail" required>
+
+    <label>Date</label>
+    <input type="date" required>
+
+    <label>Time</label>
+    <input type="time" required>
+
+    <label>Number of Guests</label>
+    <select required>
+      <option value="">Select</option>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5+</option>
+    </select>
+
+    <button type="submit">Book Now</button>
+  </form>
+
+</div>
+
+</body>
+</html>

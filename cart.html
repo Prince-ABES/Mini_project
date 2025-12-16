@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cart | ABESEC Canteen</title>
+
+  <link rel="stylesheet" href="cart.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="top-nav">
+  <div class="logo">
+    <img src="All_Photos/logo.png">
+    <span>ABESEC Canteen</span>
+  </div>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="index.html#menu">Food Menu</a>
+    <a href="book-table.html">Book Table</a>
+  </nav>
+
+  <div class="nav-icons">
+    <i class="fa fa-user" onclick="location.href='login.html'"></i>
+  </div>
+</header>
+
+<!-- CART SECTION -->
+<section class="cart-section">
+  <h1>Your Cart</h1>
+
+  <div class="cart-container">
+
+    <!-- CART ITEMS -->
+    <div class="cart-items" id="cartItems">
+      <!-- Dynamic items here -->
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="cart-summary">
+      <h2>Order Summary</h2>
+
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotal">₹0</span>
+      </div>
+
+      <div class="summary-row">
+        <span>GST (5%)</span>
+        <span id="gst">₹0</span>
+      </div>
+
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="total">₹0</span>
+      </div>
+
+      <button>Proceed to Checkout</button>
+      <a href="index.html" class="continue">← Continue Shopping</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  © 2025 ABESEC Canteen | All Rights Reserved
+</footer>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function renderCart() {
+  const cartItems = document.getElementById("cartItems");
+  cartItems.innerHTML = "";
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = "<p>Your cart is empty.</p>";
+    updateSummary();
+    return;
+  }
+
+  cart.forEach((item, index) => {
+    cartItems.innerHTML += `
+      <div class="cart-item">
+        <img src="${item.image}">
+        <div class="item-info">
+          <h3>${item.name}</h3>
+          <p>₹${item.price}</p>
+        </div>
+        <input type="number" min="1" value="${item.qty}"
+          onchange="updateQty(${index}, this.value)">
+        <span class="item-total">₹${item.price * item.qty}</span>
+        <i class="fa fa-trash" onclick="removeItem(${index})"></i>
+      </div>
+    `;
+  });
+
+  updateSummary();
+}
+
+function updateQty(index, qty) {
+  cart[index].qty = parseInt(qty);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function removeItem(index) {
+  cart.splice(index, 1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+function updateSummary() {
+  let subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  let gst = Math.round(subtotal * 0.05);
+  let total = subtotal + gst;
+
+  document.getElementById("subtotal").innerText = "₹" + subtotal;
+  document.getElementById("gst").innerText = "₹" + gst;
+  document.getElementById("total").innerText = "₹" + total;
+}
+
+renderCart();
+</script>
+
+</body>
+</html>

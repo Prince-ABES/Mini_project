@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  background: #fdebd0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.logo img {
+  width: 40px;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #333;
+}
+
+/* CART SECTION */
+.cart-section {
+  padding: 40px 60px;
+  background: #fff2df;
+  min-height: 80vh;
+}
+
+.cart-section h1 {
+  text-align: center;
+  color: #ff7043;
+  margin-bottom: 30px;
+}
+
+.cart-container {
+  display: flex;
+  gap: 30px;
+}
+
+/* CART ITEMS */
+.cart-items {
+  flex: 2;
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.cart-item img {
+  width: 80px;
+  border-radius: 8px;
+}
+
+.item-info {
+  flex: 1;
+  margin-left: 15px;
+}
+
+.cart-item input {
+  width: 60px;
+  padding: 5px;
+  margin: 0 15px;
+}
+
+.item-total {
+  font-weight: 600;
+  margin-right: 15px;
+}
+
+.cart-item i {
+  color: #ff7043;
+  cursor: pointer;
+}
+
+/* SUMMARY */
+.cart-summary {
+  flex: 1;
+  background: #fff;
+  padding: 25px;
+  border-radius: 8px;
+  height: fit-content;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.cart-summary h2 {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.summary-row.total {
+  font-weight: 600;
+  font-size: 18px;
+  border-top: 1px solid #ccc;
+  padding-top: 10px;
+}
+
+.cart-summary button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 10px;
+  background: #ff7043;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cart-summary button:hover {
+  background: #e85c2f;
+}
+
+.continue {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  text-decoration: none;
+  color: #ff7043;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 15px;
+  background: #fdebd0;
+  color: #555;
+}

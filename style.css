@@ -1,0 +1,204 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: #fff3e0;
+  color: #333;
+}
+
+/* ================= NAVBAR ================= */
+.top-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.logo img {
+  height: 45px;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a.active,
+nav a:hover {
+  color: #ff7043;
+}
+
+.nav-icons i {
+  margin-left: 18px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.nav-icons i:hover {
+  color: #ff7043;
+}
+
+/* ================= MENU ================= */
+.menu-section {
+  padding: 50px 30px;
+  text-align: center;
+}
+
+.menu-section h1 {
+  font-size: 2.6rem;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* ================= CATEGORIES ================= */
+.categories {
+  margin-bottom: 40px;
+}
+
+.categories button {
+  padding: 10px 22px;
+  margin: 6px;
+  border: none;
+  border-radius: 25px;
+  background: #ffe0b2;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.categories .active,
+.categories button:hover {
+  background: #ff7043;
+  color: #fff;
+}
+
+/* ================= FOOD GRID ================= */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+/* ================= FOOD CARD ================= */
+.food-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  padding-bottom: 15px;
+  position: relative;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.food-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.18);
+}
+
+.food-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 18px 18px 0 0;
+}
+
+.food-card h3 {
+  margin-top: 12px;
+  font-size: 1.1rem;
+}
+
+.food-card p {
+  font-size: 0.9rem;
+  color: #777;
+}
+
+.food-card span {
+  display: block;
+  margin-top: 5px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #ff7043;
+}
+
+/* ================= ADD TO CART ================= */
+.add-cart {
+  margin-top: 10px;
+  padding: 8px 18px;
+  border: none;
+  border-radius: 20px;
+  background: #ff7043;
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.add-cart:hover {
+  background: #e64a19;
+  transform: scale(1.05);
+}
+
+/* ================= BADGES ================= */
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  color: white;
+  font-weight: 500;
+}
+
+.popular {
+  background: #ff7043;
+}
+
+.new {
+  background: #4caf50;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+  font-size: 0.9rem;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .top-nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav {
+    margin: 10px 0;
+  } 
+  .menu-section {
+    padding: 30px 15px;
+  }
+}

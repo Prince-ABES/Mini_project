@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ABESEC Canteen</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<header class="top-nav">
+  <div class="logo">
+    <img src="All_Photos/logo.png">
+    <span>ABESEC Canteen</span>
+  </div>
+
+  <nav>
+    <a href="#" class="active">Home</a>
+    <a href="about.html">About</a>
+    <a href="#menu">Food Menu</a>
+    <a href="book-table.html">Book Table</a>
+  </nav>
+
+  <div class="nav-icons">
+    <i class="fa fa-user" onclick="location.href='login.html'"></i>
+    <i class="fa fa-cart-shopping" onclick="location.href='cart.html'"></i>
+  </div>
+</header>
+
+<section class="menu-section" id="menu">
+  <h1>Food Menu</h1>
+
+  <!-- CATEGORIES -->
+  <div class="categories">
+    <button class="active" onclick="filterItems('all',this)">All</button>
+    <button onclick="filterItems('snacks',this)">Snacks</button>
+    <button onclick="filterItems('drinks',this)">Drinks</button>
+    <button onclick="filterItems('meals',this)">Meals</button>
+    <button onclick="filterItems('fastfood',this)">Fast Food</button>
+    <button onclick="filterItems('dessert',this)">Dessert</button>
+  </div>
+
+  <!-- FOOD GRID -->
+  <div class="food-grid">
+
+    <!-- DRINKS -->
+    <div class="food-card" data-category="drinks">
+      <img src="All_Photos/Tea.jpeg">
+      <h3>Tea</h3><p>Hot & refreshing</p><span>₹10</span>
+      <button onclick="addToCart('Tea',10,'All_Photos/Tea.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="drinks">
+      <img src="All_Photos/coffee.jpeg">
+      <h3>Coffee</h3><p>Strong & fresh</p><span>₹20</span>
+      <button onclick="addToCart('Coffee',20,'All_Photos/coffee.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="drinks">
+      <img src="All_Photos/Cola.jpeg">
+      <h3>Cola</h3><p>Chilled drink</p><span>₹40</span>
+      <button onclick="addToCart('Cola',40,'All_Photos/Cola.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="drinks">
+      <img src="All_Photos/coldcoffe.jpeg">
+      <h3>Cold Coffee</h3><p>Chilled coffee</p><span>₹50</span>
+      <button onclick="addToCart('Cold Coffee',50,'All_Photos/coldcoffe.jpeg')">Add to Cart</button>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="food-card" data-category="snacks">
+      <img src="All_Photos/Samosa.jpeg">
+      <h3>Samosa</h3><p>Crispy snack</p><span>₹20</span>
+      <button onclick="addToCart('Samosa',20,'All_Photos/Samosa.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="snacks">
+      <img src="All_Photos/Patties.webp">
+      <h3>Patties</h3><p>Veg delight</p><span>₹20</span>
+      <button onclick="addToCart('Patties',20,'All_Photos/Patties.webp')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="snacks">
+      <img src="All_Photos/Sandwich.jpeg">
+      <h3>Sandwich</h3><p>Light snack</p><span>₹25</span>
+      <button onclick="addToCart('Sandwich',25,'All_Photos/Sandwich.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="snacks">
+      <img src="All_Photos/French Fries.jpeg">
+      <h3>French Fries</h3><p>Crispy fries</p><span>₹60</span>
+      <button onclick="addToCart('French Fries',60,'All_Photos/French Fries.jpeg')">Add to Cart</button>
+    </div>
+
+    <!-- MEALS -->
+    <div class="food-card" data-category="meals">
+      <img src="All_Photos/Aloo Parathe.jpg">
+      <h3>Aloo Paranthe</h3><p>North Indian</p><span>₹50</span>
+      <button onclick="addToCart('Aloo Paranthe',50,'All_Photos/Aloo Parathe.jpg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="meals">
+      <img src="All_Photos/Chhole bhature.jpeg">
+      <h3>Chhole Bhature</h3><p>Punjabi combo</p><span>₹80</span>
+      <button onclick="addToCart('Chhole Bhature',80,'All_Photos/Chhole bhature.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="meals">
+      <img src="All_Photos/masaladosa.jpeg">
+      <h3>Masala Dosa</h3><p>South Indian classic</p><span>₹90</span>
+      <button onclick="addToCart('Masala Dosa',90,'All_Photos/masaladosa.jpeg')">Add to Cart</button>
+    </div>
+
+    <!-- FAST FOOD -->
+    <div class="food-card" data-category="fastfood">
+      <img src="All_Photos/Burger.jpeg">
+      <h3>Burger</h3><p>Cheesy burger</p><span>₹60</span>
+      <button onclick="addToCart('Burger',60,'All_Photos/Burger.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="fastfood">
+      <img src="All_Photos/Pizza.jpeg">
+      <h3>Pizza</h3><p>Loaded pizza</p><span>₹120</span>
+      <button onclick="addToCart('Pizza',120,'All_Photos/Pizza.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="fastfood">
+      <img src="All_Photos/momos.png">
+      <h3>Momos</h3><p>Steamed momos</p><span>₹50</span>
+      <button onclick="addToCart('Momos',50,'All_Photos/momos.png')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="fastfood">
+      <img src="All_Photos/Paneer-roll.webp">
+      <h3>Paneer Roll</h3><p>Spicy & filling</p><span>₹70</span>
+      <button onclick="addToCart('Paneer Roll',70,'All_Photos/Paneer-roll.webp')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="fastfood">
+      <img src="All_Photos/chowmin.jpeg">
+      <h3>Chowmein</h3><p>Street style noodles</p><span>₹60</span>
+      <button onclick="addToCart('Chowmein',60,'All_Photos/chowmin.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="fastfood">
+      <img src="All_Photos/Noodles.jpeg">
+      <h3>Noodles</h3><p>Spicy noodles</p><span>₹70</span>
+      <button onclick="addToCart('Noodles',70,'All_Photos/Noodles.jpeg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="fastfood">
+      <img src="All_Photos/Pasta.jpg">
+      <h3>Pasta</h3><p>Italian style</p><span>₹70</span>
+      <button onclick="addToCart('Pasta',70,'All_Photos/Pasta.jpg')">Add to Cart</button>
+    </div>
+
+    <div class="food-card" data-category="dessert">
+      <img src="All_Photos/icecream.jpeg">
+      <h3>Ice Cream</h3><p>Sweet dessert</p><span>₹40</span>
+      <button onclick="addToCart('Ice Cream',40,'All_Photos/icecream.jpeg')">Add to Cart</button>
+    </div>
+    <div class="food-card" data-category="dessert">
+      <img src="All_Photos/pastry.jpeg">
+      <h3>pastry</h3><p>Sweet dessert</p><span>₹40</span>
+      <button onclick="addToCart('pastry',40,'All_Photos/pastry.jpeg')">Add to Cart</button>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  © 2025 ABESEC Canteen | All Rights Reserved
+</footer>
+
+<script>
+function filterItems(category, btn) {
+  document.querySelectorAll(".categories button")
+    .forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  document.querySelectorAll(".food-card").forEach(card => {
+    card.style.display =
+      category === "all" || card.dataset.category === category
+        ? "block" : "none";
+  });
+}
+
+function addToCart(name, price, image) {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let item = cart.find(i => i.name === name);
+
+  item ? item.qty++ : cart.push({ name, price, image, qty: 1 });
+
+  localStorage.setItem("cart", JSON.stringify(cart));
+  alert(name + " added to cart");
+}
+</script>
+
+</body>
+</html>
